@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
+<title>Plan de Libertad Financiera</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:locale" content="es_LA">
+<meta property="og:url" content="https://lp.riantavares.com.br/plan-de-libertad/">
+<link rel="icon" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<!-- Google Tag Manager (o mesmo da /clase-gratuita/) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-M2WP6WNT');</script>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; font-family: "DM Sans", sans-serif; color: rgba(0,0,0,.87); }
+  .topo { background: #000; color: #fff; text-align: center; font-weight: 700; font-size: 18px; line-height: 1.3; padding: 12px 16px; }
+  .conteudo { max-width: 400px; margin: 0 auto; padding: 24px 0 48px; }
+  .funil-es { display: none; max-width: 400px; margin: 16px auto 0; padding: 0 12px; box-sizing: border-box; }
+  @media (max-width: 450px) { .conteudo { padding-top: 0; } }
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M2WP6WNT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="topo">¡MIRA ESTE VIDEO ANTES DE ENTRAR A TUS CLASES!</div>
+<div class="conteudo">
+  <vturb-smartplayer id="vid-6b26aeda6c9fbd80244817b7" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+  <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/5ab6965b-6268-4b7f-885a-aac5dae85715/players/6b26aeda6c9fbd80244817b7/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+
+  <!-- HOTMART - Sales Funnel Widget (funil 312445). Aparece no segundo do "HAZ CLIC EN EL BOTÓN DE ABAJO" da VSL ES -->
+  <div class="funil-es"><div id="hotmart-sales-funnel"></div></div>
+</div>
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+<script>
+(function () {
+  var TEMPOS = { "6b26aeda6c9fbd80244817b7": 264 };
+  var q = new URLSearchParams(location.search), teste = q.has("teste");
+  var montado = false, armado = false, box = document.querySelector(".funil-es");
+  // Marca quem viu o video, quem viu a oferta e quem clicou (painel /api/hit)
+  var vid = (function () { try { var k = sessionStorage.getItem("upmx_vid"); if (!k) { k = Math.random().toString(36).slice(2, 10); sessionStorage.setItem("upmx_vid", k); } return k; } catch (e) { return Math.random().toString(36).slice(2, 10); } })();
+  var marcado = {};
+  function marca(ev) {
+    if (marcado[ev]) return; marcado[ev] = 1;
+    try { fetch("/api/hit", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+      body: JSON.stringify({ page: "/plan-de-libertad#" + ev, ref: vid, utm_source: teste ? "teste-claude" : (q.get("utm_source") || "") }) }); } catch (e) {}
+  }
+  window.addEventListener("blur", function () { setTimeout(function () { var a = document.activeElement; if (a && box.contains(a)) marca("clique"); }, 0); });
+  function montar() {
+    if (montado) return; montado = true; marca("oferta");
+    try { checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel'); } catch (e) { montado = false; }
+  }
+  new MutationObserver(function () { if (box.style.display !== "none" && getComputedStyle(box).display !== "none") montar(); }).observe(box, { attributes: true, attributeFilter: ["style", "class"] });
+  function achar() {
+    var els = document.querySelectorAll("vturb-smartplayer");
+    for (var i = 0; i < els.length; i++) {
+      var id = (els[i].id || "").replace(/^vid-/, "");
+      if (TEMPOS[id]) return { el: els[i], id: id };
+    }
+    return null;
+  }
+  function armar(alvo) {
+    if (armado) return; armado = true;
+    var seg = teste ? 5 : TEMPOS[alvo.id];
+    window.__funilES = { player: alvo.id, seg: seg };
+    marca("vista");
+    var feito = false, tentativas = 0;
+    function ok() {
+      if (feito) return;
+      try { alvo.el.displayHiddenElements(seg, [".funil-es"], { persist: !teste }); feito = true; }
+      catch (e) { if (++tentativas < 60) setTimeout(ok, 500); }
+    }
+    alvo.el.addEventListener("player:ready", ok);
+    if (typeof alvo.el.displayHiddenElements === "function") setTimeout(ok, 300);
+  }
+  var t = setInterval(function () { var a = achar(); if (a) { clearInterval(t); armar(a); } }, 200);
+  setTimeout(function () { clearInterval(t); }, 60000);
+})();
+</script>
+</body>
+</html>
