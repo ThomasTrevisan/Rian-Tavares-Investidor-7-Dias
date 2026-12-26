@@ -133,7 +133,7 @@ CSS = """<style>
 </style>
 """
 
-MENU = [('/quem-e-rian-tavares/', 'Quem é o Rian'), ('/cursos-rian-tavares/', 'Cursos'), ('/atendimento/', 'Atendimento')]
+MENU = [('/quem-e-rian-tavares/', 'Quem é o Rian'), ('/cursos-rian-tavares/', 'Cursos'), ('/sistema-multiplicador-rian-tavares/', 'Sistema Multiplicador'), ('/atendimento/', 'Atendimento')]
 
 
 def topo(atual):
@@ -148,6 +148,7 @@ RODAPE = """<footer class="footer">
   <nav class="footer-links">
     <a href="/quem-e-rian-tavares/">Quem é Rian Tavares</a>
     <a href="/cursos-rian-tavares/">Cursos</a>
+    <a href="/sistema-multiplicador-rian-tavares/">Sistema Multiplicador</a>
     <a href="https://www.instagram.com/falecomrian/">Instagram @falecomrian</a>
   </nav>
   <p class="footer-disclaimer">
@@ -413,6 +414,7 @@ def cursos():
         <p>Pagamento único, com acesso vitalício. Garantia de 7 dias incondicional e de 30 dias condicional.</p>
         <p class="preco">R$ 289 à vista ou 12x de R$ 29,37</p>
         <p><a href="/i7d/">Ver a página do Sistema Multiplicador</a></p>
+        <p><a href="/sistema-multiplicador-rian-tavares/">Perguntas sobre o Sistema Multiplicador</a></p>
       </div>
       <div class="pi-card">
         <h3>Invista Para Prosperar</h3>
@@ -524,8 +526,135 @@ def atendimento():
            ld, corpo)
 
 
+def multiplicador():
+    # Fatos tirados da /i7d/ (oferta do Sistema Multiplicador, 26/12/2026) e da VSL do perpétuo. Sem data do workshop (não achada).
+    pasta = 'sistema-multiplicador-rian-tavares'
+    faq = [
+        ('O que é o Sistema Multiplicador do Rian Tavares?',
+         'É o programa do Rian Tavares para quem guarda dinheiro na poupança, na caixinha ou na conta e quer começar a investir. Ele junta 3 partes, a '
+         'Assessor.IA, o Treinamento Investidor em 7 Dias e o acompanhamento ao vivo com o Rian toda semana. A inscrição é pela '
+         '<a href="/i7d/">página oficial do Sistema Multiplicador</a>.'),
+        ('O Sistema Multiplicador vale a pena?',
+         'Vale para quem guarda dinheiro todo mês, nunca investiu ou já investe sem saber se está no lugar certo, e quer alguém junto na hora de decidir. '
+         'Quem quer estudar investimentos a fundo, com renda variável e investimento no exterior em 35 aulas, encontra isso no Invista Para Prosperar. '
+         'Como tem 7 dias de garantia incondicional, dá para entrar, usar a Assessor.IA, assistir às aulas e pedir o dinheiro de volta se não for para você.'),
+        ('O Sistema Multiplicador é confiável?',
+         'O programa é do Rian Tavares, economista e planejador financeiro certificado (CFP), com mais de 14 anos de mercado financeiro, ex-sócio de uma das '
+         'maiores instituições financeiras do país e autor de 2 livros. O pagamento é feito pela Hubla, que manda o acesso por e-mail, e a compra tem '
+         'garantia de 7 dias incondicional e de 30 dias condicional. O seu dinheiro nunca passa pelo Rian, fica na sua conta, no seu nome.'),
+        ('Quanto custa o Sistema Multiplicador?',
+         'Na página oficial, em dezembro de 2026, custa R$ 289 à vista ou 12x de R$ 29,37. É pagamento único, com acesso vitalício, sem mensalidade e sem renovação.'),
+        ('O que é a Assessor.IA do Rian Tavares?',
+         'É a inteligência artificial do Sistema Multiplicador. Você responde 9 perguntas, as mesmas que o Rian fazia para os clientes dele, como quanto guarda '
+         'por mês, qual é o seu objetivo e como se sentiria se o dinheiro caísse 20%, e ela monta um plano a partir das suas respostas. Ela tira dúvidas '
+         '24 horas por dia, explica as notícias e analisa a sugestão do gerente antes de você aplicar. Não ganha comissão de banco nem de corretora.'),
+        ('A Assessor.IA escolhe os investimentos por mim?',
+         'Ela monta um plano educativo com base no seu objetivo, no seu prazo e em quanto você guarda, e explica cada passo. Quem decide e faz cada operação '
+         'é você, na sua conta. É educação financeira, não recomendação de investimento personalizada.'),
+        ('O que aconteceu com o curso Investidor em 7 Dias?',
+         'Hoje o Treinamento Investidor em 7 Dias vem dentro do Sistema Multiplicador, junto com a Assessor.IA e o acompanhamento ao vivo, e é por ele que '
+         'se entra. Quem comprou o Investidor em 7 Dias separado continua com o acesso, e a garantia dessa compra é de 15 dias.'),
+        ('Qual a diferença entre o Sistema Multiplicador e o Investidor em 7 Dias?',
+         'O Investidor em 7 Dias é o treinamento, o passo a passo na tela, do zero. O Sistema Multiplicador inclui esse treinamento e soma a Assessor.IA, '
+         'que monta o seu plano e tira dúvidas a qualquer hora, o acompanhamento ao vivo toda semana e os presentes da oferta.'),
+        ('Como funciona a garantia do Sistema Multiplicador?',
+         'São duas. Nos primeiros 7 dias você pede o reembolso sem precisar explicar o motivo. Até 30 dias, se você usou a Assessor.IA, o treinamento e o '
+         'acompanhamento e mesmo assim não conseguiu começar a investir, o valor também volta integral. '
+         f'{"O passo a passo está na " + link_atendimento() + "." if WHATS_SUPORTE else ""}'),
+        ('O meu dinheiro fica com o Rian?',
+         'Não. O seu dinheiro não passa pelo Rian nem pelo Sistema. Ele fica na sua conta, no seu nome, e quando você investe sai direto da sua conta para o investimento.'),
+        ('Preciso ter muito dinheiro para começar?',
+         'Não. O Sistema foi pensado para quem guarda R$ 200, R$ 300 ou R$ 500 por mês. O plano parte de quanto você consegue guardar.'),
+        ('Preciso estudar muito? Trabalho o dia todo.',
+         'Não. As aulas são curtas e você faz no seu ritmo, porque o acesso é vitalício. Os 7 dias do nome são uma sugestão de ritmo.'),
+        ('Como eu recebo o acesso?',
+         'Assim que o pagamento é confirmado, no cartão ou no Pix, a Hubla manda um e-mail com o login. Se não chegar em poucos minutos, olhe o spam e a aba '
+         f'Promoções e, se ainda assim não encontrar, fale com o suporte{" na " + link_atendimento() if WHATS_SUPORTE else ""}.'),
+    ]
+    corpo = f'''<section class="pi-hero sem-foto">
+  <div class="pi-hero-in">
+    <div>
+      <span class="section-eyebrow" style="color: var(--terra-bright);">Sistema Multiplicador</span>
+      <h1>Sistema Multiplicador, o programa do Rian Tavares para quem guarda dinheiro e quer começar a investir</h1>
+      <p class="sub">Junta a <strong>Assessor.IA</strong>, o <strong>Treinamento Investidor em 7 Dias</strong> e o <strong>acompanhamento ao vivo toda semana</strong> com o Rian. Pagamento único de R$ 289 ou 12x de R$ 29,37, com acesso vitalício e garantia de 7 e 30 dias.</p>
+      <div class="pi-links"><a href="/i7d/" style="color: var(--terra-bright);">Ver a página oficial do Sistema Multiplicador</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-paper">
+  <div class="pi-texto">
+    <h2>O que é o Sistema Multiplicador</h2>
+    <p>O Sistema Multiplicador é o programa de educação financeira do <a href="/quem-e-rian-tavares/">Rian Tavares</a> para quem tem dinheiro parado na poupança, na caixinha do banco digital ou na conta e quer aprender a investir, começando do zero.</p>
+    <p>O nome vem do que o Rian chama de Efeito Multiplicador, o dinheiro que rende passando a render também, mês após mês. Os investimentos que ele ensina ficam no aplicativo do banco ou da corretora que você já usa. O plano parte do seu objetivo, do seu prazo e de quanto você consegue guardar.</p>
+
+    <h2>As 3 partes do Sistema</h2>
+    <h3>1. Assessor.IA</h3>
+    <p>A inteligência artificial do Rian. Você responde 9 perguntas, as mesmas que ele fazia para os clientes, e ela monta um plano com base no seu objetivo, no seu prazo e em quanto você guarda.</p>
+    <ul>
+      <li>Monta uma linha do tempo ano a ano, com uma projeção de quanto falta para o seu objetivo</li>
+      <li>Orienta o dinheiro que sobrou no mês, de acordo com o seu plano</li>
+      <li>Analisa a sugestão do gerente antes de você aplicar</li>
+      <li>Explica as notícias e o que elas mudam para o seu dinheiro</li>
+      <li>Tira dúvidas 24 horas por dia, no celular, e não ganha comissão de banco nem de corretora</li>
+    </ul>
+    <h3>2. Treinamento Investidor em 7 Dias</h3>
+    <p>O passo a passo na tela do computador do Rian, com cada botão na ordem certa. As aulas são curtas, começam do absoluto zero, mostram como sair das dívidas antes de investir, se for o seu caso, e explicam o que significa cada coisa que aparece no aplicativo. O acesso é vitalício, com as atualizações.</p>
+    <h3>3. Acompanhamento ao vivo</h3>
+    <p>Toda semana o Rian entra ao vivo para tirar dúvidas e ajudar no próximo passo. No resto da semana, quem atende é o suporte da equipe.</p>
+
+    <h2>Presentes da oferta</h2>
+    <p>Na página oficial, quem entra no Sistema Multiplicador ganha também:</p>
+    <ul>
+      <li>Imersão Efeito Multiplicador em Dólar, sobre ter parte do dinheiro em dólar sem conta no exterior</li>
+      <li>Placar Multiplicador, um painel para ver a sua vida financeira numa tela só</li>
+      <li>Efeito Multiplicador Eterno, sobre construir uma renda que continue com os seus filhos e netos</li>
+      <li>Workshop Investindo Comigo Ao Vivo, para quem entra agora</li>
+    </ul>
+
+    <h2>Quanto custa e como funciona a garantia</h2>
+    <p>Em dezembro de 2026, a página oficial mostra <strong>R$ 289 à vista ou 12x de R$ 29,37</strong>, no cartão ou no Pix, pela Hubla. É pagamento único, com acesso vitalício, sem mensalidade.</p>
+    <p>A garantia é dupla. Nos primeiros 7 dias, o reembolso é incondicional. Até 30 dias, vale para quem usou a Assessor.IA, o treinamento e o acompanhamento e não conseguiu começar a investir. O passo a passo para pedir está na <a href="/atendimento/">página de atendimento</a>.</p>
+
+    <h2>Para quem é</h2>
+    <ul>
+      <li>Quem guarda dinheiro todo mês e deixa na poupança, na caixinha ou na conta</li>
+      <li>Quem nunca investiu e não sabe por onde começar</li>
+      <li>Quem tem medo de perder o que juntou</li>
+      <li>Quem já comprou curso e travou na hora de aplicar</li>
+      <li>Quem já investe e quer conferir se o dinheiro está no lugar certo para o seu objetivo</li>
+    </ul>
+    <p>Para estudar investimentos a fundo, do zero ao avançado, o Rian tem o Invista Para Prosperar. A comparação está em <a href="/cursos-rian-tavares/">Cursos do Rian Tavares</a>.</p>
+
+    <h2>Quem criou</h2>
+    <p>O Sistema Multiplicador é do <a href="/quem-e-rian-tavares/">Rian Tavares</a>, economista e planejador financeiro certificado (CFP), com mais de 14 anos de mercado financeiro. Ele foi sócio de uma das maiores instituições financeiras do país, onde movimentava quase R$ 5 bilhões por mês, é CEO da Hedge Consultoria, professor de MBA e autor de 2 livros.</p>
+    <div class="pi-links"><a href="/i7d/">Ver a página oficial do Sistema Multiplicador</a></div>
+  </div>
+</section>
+
+<section class="section section-paper-warm">
+  <div class="pi-texto pi-centro"><h2>Perguntas sobre o Sistema Multiplicador</h2></div>
+  {faq_html(faq)}
+</section>'''
+    curso = {'@type': 'Course', '@id': f'{LP}/cursos-rian-tavares/#sistema-multiplicador', 'name': 'Sistema Multiplicador',
+             'description': 'Programa de educação financeira do Rian Tavares para quem guarda dinheiro e quer começar a investir. Reúne a Assessor.IA, o Treinamento Investidor em 7 Dias e acompanhamento ao vivo toda semana.',
+             'url': f'{LP}/i7d/', 'inLanguage': 'pt-BR', 'provider': {'@id': PESSOA_ID},
+             'hasPart': [{'@type': 'Course', 'name': 'Treinamento Investidor em 7 Dias', 'description': 'Passo a passo na tela para começar a investir do zero.', 'provider': {'@id': PESSOA_ID}}],
+             'offers': {'@type': 'Offer', 'price': '289.00', 'priceCurrency': 'BRL', 'category': 'Paid', 'url': f'{LP}/i7d/'},
+             'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Online', 'instructor': {'@id': PESSOA_ID}}}
+    ld = [PESSOA, curso,
+          {'@type': 'WebPage', '@id': f'{LP}/{pasta}/', 'url': f'{LP}/{pasta}/', 'name': 'Sistema Multiplicador do Rian Tavares',
+           'inLanguage': 'pt-BR', 'dateModified': '2026-12-26', 'about': {'@id': curso['@id']}, 'author': {'@id': PESSOA_ID}},
+          faq_ld(faq), breadcrumb(pasta, 'Sistema Multiplicador')]
+    pagina(pasta, 'Sistema Multiplicador do Rian Tavares | O que é, quanto custa e garantia',
+           'O Sistema Multiplicador do Rian Tavares reúne a Assessor.IA, o Treinamento Investidor em 7 Dias e acompanhamento ao vivo toda semana. '
+           'O que tem, quanto custa, a garantia de 7 e 30 dias e para quem é.',
+           ld, corpo)
+
+
 if __name__ == '__main__':
     quem_e()
     cursos()
     if 'atendimento' in sys.argv:
         atendimento()
+    multiplicador()

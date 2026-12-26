@@ -141,6 +141,9 @@
 /atendimento/*
   Cache-Control: public, max-age=0, s-maxage=300, must-revalidate
 
+/sistema-multiplicador-rian-tavares/*
+  Cache-Control: public, max-age=0, s-maxage=300, must-revalidate
+
 # 23/11/2026 SEO: paineis, pesquisas e testes internos fora do Google (nao mexe em pagina de venda nem de captacao)
 /painel-black/*
   X-Robots-Tag: noindex, nofollow
