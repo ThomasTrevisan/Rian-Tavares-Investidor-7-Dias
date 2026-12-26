@@ -17,6 +17,8 @@ Fontes dos fatos (nada inventado):
 - Certificações CFP, CGA, CEA, CPA-20 e PQO confirmadas pelo Rian (07/07/2026). +14 anos e +10 mil alunos (regras do Thomas).
 - /i7d/ e /ipp/: aulas, preços, 15 dias de garantia, acesso por e-mail da Hubla, pagamento pela Hub.la, aviso de que não é
   recomendação personalizada. /obrigado/: e-mail da Hubla com o acesso, caixa de spam.
+- 26/12/2026: a /i7d/ passou a vender o Sistema Multiplicador (R$ 289 ou 12x R$ 29,37; garantia de 7 dias incondicional e 30 condicional), fonte VSL do
+  perpétuo e oferta na Hubla. O treinamento Investidor em 7 Dias vem dentro dele. Quem comprou o curso avulso tem 15 dias de garantia.
 Nunca citar a XP (regra do Rian). Sem promessa de rendimento e sem recomendação personalizada (CVM).
 
 Uso: python3 -I _build_paginas_info.py            (gera quem-e-rian-tavares/ e cursos-rian-tavares/)
@@ -40,7 +42,7 @@ PESSOA = {
     'url': f'{LP}/quem-e-rian-tavares/', 'image': f'{LP}/img/rian-sentado.webp',
     'description': ('Economista e investidor com mais de 14 anos de mercado financeiro. Foi sócio de uma das maiores '
                     'instituições financeiras do país, onde movimentava quase R$ 5 bilhões por mês. Autor de 2 livros, '
-                    'professor de MBA e criador dos cursos Investidor em 7 Dias e Invista Para Prosperar.'),
+                    'professor de MBA e criador do Sistema Multiplicador e do Invista Para Prosperar.'),
     'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'IBMEC'},
     'hasCredential': [{'@type': 'EducationalOccupationalCredential', 'name': n} for n in
                       ['CFP (Certified Financial Planner)', 'CGA (Certificação de Gestores ANBIMA)', 'CEA (Certificação de Especialista em Investimentos ANBIMA)', 'CPA-20', 'PQO']],
@@ -50,11 +52,11 @@ PESSOA = {
     'sameAs': SAMEAS,
 }
 CURSOS = [
-    {'@type': 'Course', '@id': f'{LP}/cursos-rian-tavares/#i7d', 'name': 'Investidor em 7 Dias',
-     'description': 'Curso online para quem nunca investiu. Em 4 aulas, abre a conta, entende renda fixa e renda variável e monta a primeira carteira diversificada para o seu perfil.',
+    {'@type': 'Course', '@id': f'{LP}/cursos-rian-tavares/#sistema-multiplicador', 'name': 'Sistema Multiplicador',
+     'description': 'Para quem guarda dinheiro e quer começar a investir do zero. Reúne a Assessor.IA, o Treinamento Investidor em 7 Dias e acompanhamento ao vivo toda semana com o Rian Tavares.',
      'url': f'{LP}/i7d/', 'inLanguage': 'pt-BR', 'provider': {'@id': PESSOA_ID},
-     'offers': {'@type': 'Offer', 'price': '189.00', 'priceCurrency': 'BRL', 'category': 'Paid', 'url': f'{LP}/i7d/'},
-     'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Online', 'courseWorkload': 'PT7H', 'instructor': {'@id': PESSOA_ID}}},
+     'offers': {'@type': 'Offer', 'price': '289.00', 'priceCurrency': 'BRL', 'category': 'Paid', 'url': f'{LP}/i7d/'},
+     'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Online', 'instructor': {'@id': PESSOA_ID}}},
     {'@type': 'Course', '@id': f'{LP}/cursos-rian-tavares/#ipp', 'name': 'Invista Para Prosperar',
      'description': 'Curso completo de investimentos do Rian Tavares, do zero ao avançado. 35 aulas em 5 módulos, renda fixa, ações, fundos imobiliários e investimentos no exterior.',
      'url': f'{LP}/ipp/', 'inLanguage': 'pt-BR', 'provider': {'@id': PESSOA_ID},
@@ -233,11 +235,11 @@ def quem_e():
          'Rian Tavares é economista e investidor, com mais de 14 anos de mercado financeiro. Passou pela Bahia Asset e pela SPX Capital, '
          'foi sócio de uma das maiores instituições financeiras do país, onde liderou a mesa de renda fixa da assessoria e movimentava quase '
          'R$ 5 bilhões por mês. É planejador financeiro certificado (CFP), autor de 2 livros, professor de MBA e ensina investimentos no '
-         'Instagram @falecomrian e nos cursos Investidor em 7 Dias e Invista Para Prosperar.'),
+         'Instagram @falecomrian, no Sistema Multiplicador e no Invista Para Prosperar.'),
         ('Rian Tavares é confiável?',
          'A trajetória dele é pública. Formado em Economia pelo IBMEC com bolsa integral, trabalhou na Bahia Asset e na SPX Capital e foi sócio '
          'de uma das maiores instituições financeiras do país. Tem as certificações CFP, CGA, CEA, CPA-20 e PQO, escreveu 2 livros e já ensinou '
-         'mais de 10 mil alunos. Os cursos dele têm 15 dias de garantia, com o dinheiro devolvido se você pedir dentro desse prazo, e o pagamento '
+         'mais de 10 mil alunos. Tudo o que ele vende tem garantia, com o dinheiro devolvido se você pedir dentro do prazo, e o pagamento '
          'é feito pela Hubla, uma plataforma conhecida de cursos online.'),
         ('Onde o Rian Tavares trabalhou?',
          'Começou como estagiário na Bahia Asset, na mesa de crédito offshore. Depois foi para a SPX Capital, operando renda fixa e derivativos em '
@@ -250,7 +252,7 @@ def quem_e():
         ('Rian Tavares tem página no Reclame Aqui?',
          'Não como empresa. As reclamações que citam os cursos dele aparecem na página da Hubla, a plataforma que vende os cursos, e as que '
          'consultamos em novembro de 2026 estavam todas respondidas. Quase todas falam de acesso, suporte ou reembolso. Para isso, o caminho é o suporte '
-         f'oficial{" da " + link_atendimento() if WHATS_SUPORTE else ""}, e os cursos têm 15 dias de garantia.'),
+         f'oficial{" da " + link_atendimento() if WHATS_SUPORTE else ""}, e as compras têm garantia.'),
         ('O Rian Tavares faz recomendação de investimento?',
          'Não. O que ele faz é ensinar. Nos cursos e no Instagram ele explica como cada investimento funciona e como montar uma carteira de acordo '
          'com o seu perfil, mas não diz o que cada pessoa deve comprar. A decisão é sempre de quem investe.'),
@@ -258,7 +260,7 @@ def quem_e():
          'É o <a href="https://www.instagram.com/falecomrian/">@falecomrian</a>. Ele também publica no YouTube, no canal '
          '<a href="https://www.youtube.com/@falecomrian">@falecomrian</a>.'),
         ('Quais são os cursos do Rian Tavares?',
-         'São 2. O <a href="/i7d/">Investidor em 7 Dias</a>, para quem nunca investiu e quer abrir a conta e montar a primeira carteira, e o '
+         'São 2. O <a href="/i7d/">Sistema Multiplicador</a>, para quem guarda dinheiro e quer começar a investir com a Assessor.IA, o treinamento Investidor em 7 Dias e acompanhamento ao vivo, e o '
          '<a href="/ipp/">Invista Para Prosperar</a>, o curso completo, do zero ao avançado. A comparação está em '
          '<a href="/cursos-rian-tavares/">Cursos do Rian Tavares</a>.'),
     ]
@@ -267,7 +269,7 @@ def quem_e():
     <div>
       <span class="section-eyebrow" style="color: var(--terra-bright);">Quem é Rian Tavares</span>
       <h1>Rian Tavares, economista e investidor com mais de 14 anos de mercado financeiro</h1>
-      <p class="sub">Foi sócio de uma das maiores instituições financeiras do país, onde <strong>movimentava quase R$ 5 bilhões por mês</strong>. Hoje ensina pessoas comuns a investir o seu dinheiro com segurança, começando do zero, no Instagram <strong>@falecomrian</strong> e nos cursos Investidor em 7 Dias e Invista Para Prosperar.</p>
+      <p class="sub">Foi sócio de uma das maiores instituições financeiras do país, onde <strong>movimentava quase R$ 5 bilhões por mês</strong>. Hoje ensina pessoas comuns a investir o seu dinheiro com segurança, começando do zero, no Instagram <strong>@falecomrian</strong>, no Sistema Multiplicador e no Invista Para Prosperar.</p>
       <div class="pi-numeros">
         <div><b>+14 anos</b><span>de mercado financeiro</span></div>
         <div><b>R$ 5 bi</b><span>movimentava quase isso por mês</span></div>
@@ -333,7 +335,7 @@ def quem_e():
 </section>'''
     ld = [PESSOA,
           {'@type': 'ProfilePage', '@id': f'{LP}/quem-e-rian-tavares/', 'url': f'{LP}/quem-e-rian-tavares/', 'name': 'Quem é Rian Tavares',
-           'inLanguage': 'pt-BR', 'dateModified': '2026-11-23', 'mainEntity': {'@id': PESSOA_ID}},
+           'inLanguage': 'pt-BR', 'dateModified': '2026-12-26', 'mainEntity': {'@id': PESSOA_ID}},
           faq_ld(faq), breadcrumb('quem-e-rian-tavares', 'Quem é Rian Tavares')]
     pagina('quem-e-rian-tavares', 'Quem é Rian Tavares | Economista, investidor e professor de investimentos',
            'Rian Tavares é economista, planejador financeiro certificado (CFP) e investidor com mais de 14 anos de mercado. Foi sócio de uma das maiores instituições financeiras do país e é autor de 2 livros.',
@@ -345,42 +347,51 @@ def cursos():
     faq = [
         ('O curso do Rian Tavares é bom? Vale a pena?',
          'Depende de onde você está. Os cursos foram feitos para quem quer aprender a investir o seu dinheiro começando do zero, sem termo técnico. '
-         'Quem nunca investiu costuma começar pelo Investidor em 7 Dias, que termina com a conta aberta e a primeira carteira montada. Quem quer o '
-         'caminho completo, com aulas ao vivo e suporte por 1 ano, vai para o Invista Para Prosperar. Os 2 têm 15 dias de garantia, então dá para '
+         'Quem nunca investiu costuma começar pelo Sistema Multiplicador, que tem a Assessor.IA, o treinamento passo a passo e aula ao vivo toda semana. Quem quer '
+         'estudar investimentos a fundo vai para o Invista Para Prosperar. Os 2 têm garantia, então dá para '
          'assistir, testar e pedir o dinheiro de volta se não for para você.'),
         ('O curso do Rian Tavares é confiável?',
          'O Rian tem mais de 14 anos de mercado financeiro, foi sócio de uma das maiores instituições financeiras do país e é planejador financeiro '
-         'certificado (CFP). Os cursos são vendidos pela Hubla, que manda o acesso por e-mail logo depois da compra, e têm 15 dias de garantia '
-         'incondicional.'),
+         'certificado (CFP). Os cursos são vendidos pela Hubla, que manda o acesso por e-mail logo depois da compra, e têm garantia. '
+         'São 7 dias incondicionais no Sistema Multiplicador, mais 30 dias condicionais, e 15 dias no Invista Para Prosperar.'),
         ('Quanto custa o curso do Rian Tavares?',
-         'Nas páginas oficiais, em novembro de 2026, o Investidor em 7 Dias custa R$ 189 à vista ou 12x de R$ 19,21, e o Invista Para Prosperar '
+         'Nas páginas oficiais, em dezembro de 2026, o Sistema Multiplicador custa R$ 289 à vista ou 12x de R$ 29,37, e o Invista Para Prosperar '
          'custa R$ 1.997 à vista ou 12x de R$ 202,91. O valor de cada um está sempre na página do curso, que pode ter condições especiais em '
          'algumas épocas do ano.'),
-        ('Qual a diferença entre o Investidor em 7 Dias e o Invista Para Prosperar?',
-         'O Investidor em 7 Dias tem 4 aulas e foca no primeiro passo, abrir a conta, entender renda fixa e renda variável e montar a primeira '
-         'carteira. O Invista Para Prosperar é o curso completo, com 35 aulas em 5 módulos, a AssessorIA, 6 meses de aulas ao vivo com o Rian, '
-         'suporte da equipe por 1 ano, e já inclui o Investidor em 7 Dias como bônus.'),
+        ('Qual a diferença entre o Sistema Multiplicador e o Invista Para Prosperar?',
+         'O Sistema Multiplicador é para começar. A Assessor.IA monta um plano com base no seu objetivo, o treinamento Investidor em 7 Dias mostra o '
+         'passo a passo na tela e o Rian tira dúvidas ao vivo toda semana. O Invista Para Prosperar é o curso completo, com 35 aulas em 5 módulos, a AssessorIA, 6 meses '
+         'de aulas ao vivo com o Rian e suporte da equipe por 1 ano.'),
+        ('O que é o Sistema Multiplicador do Rian Tavares?',
+         'É o programa do Rian para quem guarda dinheiro na poupança, na caixinha ou na conta e quer aprender a investir. Tem 3 partes, a Assessor.IA, que '
+         'responde dúvidas 24 horas por dia, o Treinamento Investidor em 7 Dias e o acompanhamento ao vivo toda semana. Custa R$ 289 à vista ou 12x de '
+         'R$ 29,37, pago uma única vez, com acesso vitalício. Está na <a href="/i7d/">página do Sistema Multiplicador</a>.'),
+        ('Onde encontro o curso Investidor em 7 Dias?',
+         'Hoje ele vem dentro do <a href="/i7d/">Sistema Multiplicador</a>, junto com a Assessor.IA e o acompanhamento ao vivo. Ele também está incluído no Invista Para Prosperar.'),
+        ('O meu dinheiro fica com o Rian?',
+         'Não. O seu dinheiro fica na sua conta, no seu nome, do início ao fim. O que o Rian ensina é como investir, e quem faz cada operação é você.'),
         ('Preciso ter muito dinheiro para começar?',
          'Não. Dá para começar com pouco. No Tesouro Direto, por exemplo, há títulos a partir de uns R$ 30. O que os cursos ensinam é onde colocar '
          'o que você tem e por quê.'),
         ('O curso diz em qual investimento eu devo colocar o meu dinheiro?',
-         'Não de forma personalizada. O Rian ensina como cada investimento funciona, como descobrir o seu perfil e como montar uma carteira de '
-         'acordo com ele. A escolha final é sua. Os cursos são educação financeira e não substituem um profissional que conheça a sua situação.'),
+         'O Rian ensina como cada investimento funciona e como montar uma carteira de acordo com o seu perfil. No Sistema Multiplicador, a Assessor.IA '
+         'também monta um plano educativo a partir das suas respostas. A escolha final é sua. Os cursos são educação financeira e não substituem um profissional que conheça a sua situação.'),
         ('Como eu recebo o acesso depois de comprar?',
          'Assim que o pagamento é confirmado, a Hubla manda um e-mail com o login para você criar a sua senha e entrar nas aulas. Se o e-mail não '
          f'aparecer em poucos minutos, olhe a caixa de spam e a aba Promoções. Se mesmo assim não chegar, fale com o suporte{" na " + link_atendimento() if WHATS_SUPORTE else ""}.'),
         ('Por quanto tempo eu tenho acesso?',
-         'O acesso aos 2 cursos é vitalício. Você paga uma vez e assiste quantas vezes quiser, incluindo as atualizações.'),
+         'O acesso aos 2 é vitalício. Você paga uma vez e assiste quantas vezes quiser, incluindo as atualizações.'),
         ('Como funciona a garantia e o reembolso?',
-         'Os 2 cursos têm 15 dias de garantia incondicional. Se você pedir o reembolso dentro de 15 dias da compra, o valor é devolvido integral, '
-         f'sem precisar explicar o motivo.{" O passo a passo está na " + link_atendimento() + "." if WHATS_SUPORTE else ""}'),
+         'No Sistema Multiplicador são duas garantias. Nos primeiros 7 dias você pede o reembolso sem explicar o motivo. Até 30 dias, a garantia vale para quem usou a Assessor.IA, o '
+         'treinamento e o acompanhamento e mesmo assim não conseguiu começar a investir. No Invista Para Prosperar são 15 dias de garantia incondicional. '
+         f'O valor volta integral.{" O passo a passo está na " + link_atendimento() + "." if WHATS_SUPORTE else ""}'),
     ]
     corpo = f'''<section class="pi-hero sem-foto">
   <div class="pi-hero-in">
     <div>
       <span class="section-eyebrow" style="color: var(--terra-bright);">Cursos do Rian Tavares</span>
       <h1>Os cursos de investimentos do Rian Tavares</h1>
-      <p class="sub">São 2 cursos online, os 2 com <strong>acesso vitalício</strong> e <strong>15 dias de garantia</strong>. O Investidor em 7 Dias é o primeiro passo para quem nunca investiu. O Invista Para Prosperar é o caminho completo, do zero ao avançado.</p>
+      <p class="sub">São 2 opções, as 2 com <strong>acesso vitalício</strong> e <strong>garantia</strong>. O Sistema Multiplicador é o primeiro passo para quem guarda dinheiro e ainda não investe. O Invista Para Prosperar é o caminho completo, do zero ao avançado.</p>
     </div>
   </div>
 </section>
@@ -390,17 +401,18 @@ def cursos():
     <h2>O que tem em cada curso</h2>
     <div class="pi-cards">
       <div class="pi-card">
-        <h3>Investidor em 7 Dias</h3>
-        <p>Para quem nunca investiu ou só usa a poupança. São 4 aulas, na ordem certa.</p>
+        <h3>Sistema Multiplicador</h3>
+        <p>Para quem guarda dinheiro na poupança, na caixinha ou na conta e quer começar a investir.</p>
         <ul>
-          <li>Aula 1, abrir a conta e descobrir o seu perfil de investidor</li>
-          <li>Aula 2, renda fixa (Tesouro Direto, CDB, LCI, LCA, FGC e imposto)</li>
-          <li>Aula 3, renda variável (ações, fundos, ETFs e fundos imobiliários)</li>
-          <li>Aula 4, montar a carteira completa e diversificada para o seu perfil</li>
+          <li>Assessor.IA, a IA do Rian que faz 9 perguntas, monta o seu plano e tira dúvidas 24 horas por dia</li>
+          <li>Treinamento Investidor em 7 Dias, o passo a passo na tela, do zero</li>
+          <li>Acompanhamento ao vivo com o Rian toda semana e suporte da equipe</li>
+          <li>Imersão Efeito Multiplicador em Dólar</li>
+          <li>Placar Multiplicador e Efeito Multiplicador Eterno</li>
         </ul>
-        <p>Inclui O Técnico, uma IA treinada com as aulas para tirar dúvidas, e 30 dias de suporte da equipe.</p>
-        <p class="preco">R$ 189 à vista ou 12x de R$ 19,21</p>
-        <p><a href="/i7d/">Ver a página do Investidor em 7 Dias</a></p>
+        <p>Pagamento único, com acesso vitalício. Garantia de 7 dias incondicional e de 30 dias condicional.</p>
+        <p class="preco">R$ 289 à vista ou 12x de R$ 29,37</p>
+        <p><a href="/i7d/">Ver a página do Sistema Multiplicador</a></p>
       </div>
       <div class="pi-card">
         <h3>Invista Para Prosperar</h3>
@@ -412,20 +424,20 @@ def cursos():
           <li>Planilhas e calculadoras</li>
           <li>6 meses de aulas ao vivo com o Rian e suporte da equipe por 1 ano</li>
         </ul>
-        <p>Já inclui o Investidor em 7 Dias e os 2 livros do Rian em versão digital.</p>
+        <p>Já inclui o Investidor em 7 Dias e os 2 livros do Rian em versão digital. Garantia de 15 dias.</p>
         <p class="preco">R$ 1.997 à vista ou 12x de R$ 202,91</p>
         <p><a href="/ipp/">Ver a página do Invista Para Prosperar</a></p>
       </div>
     </div>
-    <p style="font-size: 14px;">Valores das páginas oficiais em novembro de 2026. O preço de cada curso está sempre na página dele.</p>
+    <p style="font-size: 14px;">Valores das páginas oficiais em dezembro de 2026. O preço de cada curso está sempre na página dele.</p>
 
     <h2>Qual escolher</h2>
-    <p>Se você nunca investiu e quer sair da poupança rápido, comece pelo <strong>Investidor em 7 Dias</strong>. Em 4 aulas você abre a conta, faz o primeiro investimento e monta uma carteira para o seu perfil.</p>
-    <p>Se você quer aprender tudo, inclusive renda variável e investimento no exterior, e prefere ter aulas ao vivo e suporte por mais tempo, o <strong>Invista Para Prosperar</strong> é o mais completo.</p>
+    <p>Se você nunca investiu e quer sair da poupança rápido, comece pelo <strong>Sistema Multiplicador</strong>. A Assessor.IA monta o seu plano, o treinamento mostra cada passo e você tira as dúvidas ao vivo toda semana.</p>
+    <p>Se você quer aprender tudo, inclusive renda variável e investimento no exterior, em 35 aulas, o <strong>Invista Para Prosperar</strong> é o mais completo.</p>
 
     <h2>Como funciona a compra</h2>
     <p>O pagamento é feito pela Hubla, no cartão em até 12x ou no PIX. Logo depois da confirmação chega um e-mail da Hubla com o acesso. Você cria a sua senha e já pode assistir pelo celular, tablet ou computador.</p>
-    <p>Os 2 cursos têm 15 dias de garantia incondicional. Se não for para você, é só pedir o reembolso dentro desse prazo e o valor volta integral.</p>
+    <p>O Sistema Multiplicador tem 7 dias de garantia incondicional, mais 30 dias de garantia condicional para quem usou tudo e não conseguiu começar a investir. O Invista Para Prosperar tem 15 dias de garantia incondicional.</p>
 
     <h2>Quem ensina</h2>
     <p>Os cursos são do <a href="/quem-e-rian-tavares/">Rian Tavares</a>, economista e planejador financeiro certificado (CFP), com mais de 14 anos de mercado financeiro. Ele foi sócio de uma das maiores instituições financeiras do país, onde movimentava quase R$ 5 bilhões por mês, e já ensinou mais de 10 mil alunos.</p>
@@ -438,10 +450,10 @@ def cursos():
 </section>'''
     ld = [PESSOA] + CURSOS + [
         {'@type': 'WebPage', '@id': f'{LP}/cursos-rian-tavares/', 'url': f'{LP}/cursos-rian-tavares/', 'name': 'Cursos do Rian Tavares',
-         'inLanguage': 'pt-BR', 'dateModified': '2026-11-23', 'about': [{'@id': c['@id']} for c in CURSOS], 'author': {'@id': PESSOA_ID}},
+         'inLanguage': 'pt-BR', 'dateModified': '2026-12-26', 'about': [{'@id': c['@id']} for c in CURSOS], 'author': {'@id': PESSOA_ID}},
         faq_ld(faq), breadcrumb('cursos-rian-tavares', 'Cursos do Rian Tavares')]
-    pagina('cursos-rian-tavares', 'Cursos do Rian Tavares | Investidor em 7 Dias e Invista Para Prosperar',
-           'Os 2 cursos de investimentos do Rian Tavares, o que tem em cada um, quanto custam, como recebe o acesso e como funciona a garantia de 15 dias.',
+    pagina('cursos-rian-tavares', 'Cursos do Rian Tavares | Sistema Multiplicador e Invista Para Prosperar',
+           'Sistema Multiplicador e Invista Para Prosperar, os cursos de investimentos do Rian Tavares. O que tem em cada um, quanto custam, como recebe o acesso e como funciona a garantia.',
            ld, corpo)
 
 
@@ -459,10 +471,11 @@ def atendimento():
          'O acesso vem por e-mail da Hubla logo depois que o pagamento é confirmado. Procure por "Hubla" na sua caixa de entrada, no spam e na aba '
          f'Promoções. No PIX e no cartão a confirmação costuma ser rápida. Se não encontrar, mande uma mensagem no WhatsApp do suporte, <a href="{wa}">{vis}</a>, com o e-mail usado na compra.'),
         ('Como pedir reembolso do curso do Rian Tavares?',
-         f'Os cursos têm 15 dias de garantia incondicional. Dentro desse prazo, peça o reembolso pelo WhatsApp do suporte, <a href="{wa}">{vis}</a>, '
+         f'Dentro do prazo da garantia, peça o reembolso pelo WhatsApp do suporte, <a href="{wa}">{vis}</a>, '
          'informando o e-mail da compra. O valor volta integral.'),
         ('Até quando posso pedir o reembolso?',
-         'Até 15 dias depois da compra. Esse é o prazo da garantia dos 2 cursos, o Investidor em 7 Dias e o Invista Para Prosperar.'),
+         'No Sistema Multiplicador, até 7 dias depois da compra sem explicar o motivo, e até 30 dias se você usou a Assessor.IA, o treinamento e o acompanhamento e mesmo assim não conseguiu começar a investir. '
+         'No Invista Para Prosperar e no Investidor em 7 Dias comprado separado, até 15 dias depois da compra.'),
         ('Quem vende os cursos do Rian Tavares?',
          'Os cursos são vendidos pela Hubla, plataforma de pagamentos e cursos online. A cobrança e o e-mail de acesso chegam em nome da Hubla.'),
         ('Recebi uma mensagem pedindo pagamento em nome do Rian. É verdade?',
@@ -487,7 +500,8 @@ def atendimento():
     <p>Se não encontrar, mande uma mensagem no WhatsApp do suporte com o e-mail que você usou na compra.</p>
 
     <h2>Garantia e reembolso</h2>
-    <p>O Investidor em 7 Dias e o Invista Para Prosperar têm 15 dias de garantia incondicional. Se não for para você, peça o reembolso dentro desse prazo pelo WhatsApp do suporte, informando o e-mail da compra. O valor volta integral, sem precisar explicar o motivo.</p>
+    <p>O Sistema Multiplicador tem 7 dias de garantia incondicional e 30 dias de garantia condicional, para quem usou a Assessor.IA, o treinamento e o acompanhamento e não conseguiu começar a investir. O Invista Para Prosperar e o Investidor em 7 Dias comprado separado têm 15 dias de garantia incondicional.</p>
+    <p>Peça o reembolso dentro do prazo pelo WhatsApp do suporte, informando o e-mail da compra. O valor volta integral.</p>
 
     <h2>Cuidado com golpes</h2>
     <p>Os cursos do Rian são vendidos só pelas páginas oficiais, com pagamento pela Hubla. Se alguém pedir pagamento por outro caminho em nome do Rian, confirme antes no WhatsApp oficial ou no Instagram <a href="https://www.instagram.com/falecomrian/">@falecomrian</a>.</p>
@@ -500,13 +514,13 @@ def atendimento():
 </section>'''
     ld = [PESSOA,
           {'@type': 'ContactPage', '@id': f'{LP}/atendimento/', 'url': f'{LP}/atendimento/', 'name': 'Atendimento ao aluno do Rian Tavares',
-           'inLanguage': 'pt-BR', 'dateModified': '2026-11-23',
+           'inLanguage': 'pt-BR', 'dateModified': '2026-12-26',
            'mainEntity': {'@type': 'Organization', 'name': 'Rian Tavares', 'url': f'{LP}/quem-e-rian-tavares/', 'founder': {'@id': PESSOA_ID},
                           'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support', 'telephone': '+' + num,
                                            'availableLanguage': 'Portuguese', 'url': wa}}},
           faq_ld(faq), breadcrumb('atendimento', 'Atendimento')]
     pagina('atendimento', 'Atendimento Rian Tavares | Suporte, acesso, garantia e reembolso',
-           f'Fale com o suporte oficial do Rian Tavares pelo WhatsApp {vis}. Acesso que não chegou, pagamento pela Hubla, garantia de 15 dias e como pedir reembolso.',
+           f'Fale com o suporte oficial do Rian Tavares pelo WhatsApp {vis}. Acesso que não chegou, pagamento pela Hubla, garantia e como pedir reembolso.',
            ld, corpo)
 
 
