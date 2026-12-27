@@ -26,8 +26,8 @@
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M2WP6WNT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="topo">¡MIRA ESTE VIDEO ANTES DE ENTRAR A TUS CLASES!</div>
 <div class="conteudo">
-  <vturb-smartplayer id="vid-6b26aeda6c9fbd80244817b7" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-  <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/5ab6965b-6268-4b7f-885a-aac5dae85715/players/6b26aeda6c9fbd80244817b7/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+  <vturb-smartplayer id="ab-6b30806d9b2c00fe691875d8" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+  <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/5ab6965b-6268-4b7f-885a-aac5dae85715/ab-test/6b30806d9b2c00fe691875d8/player.js", s.async=!0,document.head.appendChild(s); </script>
 
   <!-- HOTMART - Sales Funnel Widget (funil 312445). Aparece no segundo do "HAZ CLIC EN EL BOTÓN DE ABAJO" da VSL ES -->
   <div class="funil-es" style="display:none"><div id="hotmart-sales-funnel"></div></div>
@@ -35,7 +35,9 @@
 <script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
 <script>
 (function () {
-  var TEMPOS = { "6b26aeda6c9fbd80244817b7": 264 };
+  // Teste A/B no VTurb desde 27/12/2026, 50/50: "1pago" (US$ 175 em 1 pagamento) x "12x" (12 parcelas de US$ 17.77)
+  var TEMPOS = { "6b308081f8fb83f37cf6a10c": 264, "6b307f88f8fb83f37cf6a06c": 267 };
+  var VER = { "6b308081f8fb83f37cf6a10c": "1pago", "6b307f88f8fb83f37cf6a06c": "12x" }, ver = "";
   var q = new URLSearchParams(location.search), teste = q.has("teste");
   var montado = false, armado = false, box = document.querySelector(".funil-es");
   // Marca quem viu o video, quem viu a oferta e quem clicou (painel /api/hit)
@@ -44,7 +46,7 @@
   function marca(ev) {
     if (marcado[ev]) return; marcado[ev] = 1;
     try { fetch("/api/hit", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
-      body: JSON.stringify({ page: "/plan-de-libertad#" + ev, ref: vid, utm_source: teste ? "teste-claude" : (q.get("utm_source") || "") }) }); } catch (e) {}
+      body: JSON.stringify({ page: "/plan-de-libertad#up-" + ver + (ev === "vista" ? "" : "-" + ev), ref: vid, utm_source: teste ? "teste-claude" : (q.get("utm_source") || "") }) }); } catch (e) {}
   }
   window.addEventListener("blur", function () { setTimeout(function () { var a = document.activeElement; if (a && box.contains(a)) marca("clique"); }, 0); });
   function montar() {
@@ -63,7 +65,8 @@
   function armar(alvo) {
     if (armado) return; armado = true;
     var seg = teste ? 5 : TEMPOS[alvo.id];
-    window.__funilES = { player: alvo.id, seg: seg };
+    ver = VER[alvo.id];
+    window.__funilES = { player: alvo.id, seg: seg, ver: ver };
     marca("vista");
     var feito = false, tentativas = 0;
     function ok() {
