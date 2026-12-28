@@ -12,9 +12,12 @@ export async function onRequestGet({ request, env }) {
   const ate = dia.test(a) ? new Date(Date.parse(a + "T03:00:00Z") + 86400000).toISOString().slice(0, 19) : "2999-01-01";
   const op = u.searchParams.get("teste") ? "=" : "<>";
   const onde = " FROM visits WHERE page LIKE ? AND COALESCE(utm_source,'') " + op + " 'teste-claude' AND created_at >= ? AND created_at < ?";
+  // 28/12/2026: ?pagina=downsell le a pagina do downsell de US$ 88 (#vista, #oferta, #clique)
+  const ds = u.searchParams.get("pagina") === "downsell";
+  const pg = ds ? "/plan-de-libertad-especial#%" : "/plan-de-libertad#up-%", pgC = ds ? "/plan-de-libertad-especial#%clique" : "/plan-de-libertad#up-%-clique";
   try {
-    const t = await env.DB.prepare("SELECT page, COUNT(DISTINCT ref) AS pessoas" + onde + " GROUP BY page").bind("/plan-de-libertad#up-%", de, ate).all();
-    const c = await env.DB.prepare("SELECT datetime(created_at,'-3 hours') AS hora_brasilia, page" + onde + " ORDER BY created_at DESC LIMIT 200").bind("/plan-de-libertad#up-%-clique", de, ate).all();
+    const t = await env.DB.prepare("SELECT page, COUNT(DISTINCT ref) AS pessoas" + onde + " GROUP BY page").bind(pg, de, ate).all();
+    const c = await env.DB.prepare("SELECT datetime(created_at,'-3 hours') AS hora_brasilia, page" + onde + " ORDER BY created_at DESC LIMIT 200").bind(pgC, de, ate).all();
     return json({ atualizado: new Date().toISOString(), totais: t.results || [], cliques: c.results || [] }, 200);
   } catch (e) { return json({ erro: "falha na leitura" }, 500); }
 }
