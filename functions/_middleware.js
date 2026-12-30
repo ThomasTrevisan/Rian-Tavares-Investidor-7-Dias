@@ -23,6 +23,14 @@ export async function onRequest(context) {
     }
   }
 
+  // 29/12: /japao saiu do ar. Responde aqui para nao servir a copia guardada no cache da borda.
+  if (path === "/japao" || path.startsWith("/japao/")) {
+    return new Response("Pagina nao encontrada", {
+      status: 404,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+    });
+  }
+
   // A raiz do lp. e a pagina oficial de links (bio do Rian), servida de /links/.
   if (path === "/") {
     return env.ASSETS.fetch(new Request(new URL("/links/", url.origin).toString(), request));
